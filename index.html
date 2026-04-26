@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель — Презентатор ИИ</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #6366f1;
+            --bg: #0f0f1a;
+            --surface: #1a1a2e;
+            --text: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border: rgba(255,255,255,0.1);
+        }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; }
+        
+        .sidebar { width: 260px; background: var(--surface); border-right: 1px solid var(--border); padding: 24px; display: flex; flex-direction: column; gap: 8px; position: fixed; height: 100vh; }
+        .sidebar-logo { font-size: 20px; font-weight: 700; margin-bottom: 32px; display: flex; align-items: center; gap: 12px; }
+        .sidebar-logo-icon { width: 36px; height: 36px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+        .sidebar-link { padding: 12px 16px; border-radius: 12px; color: var(--text-secondary); text-decoration: none; transition: all 0.2s; display: flex; align-items: center; gap: 12px; }
+        .sidebar-link:hover, .sidebar-link.active { background: rgba(99,102,241,0.1); color: var(--text); }
+        
+        .main { margin-left: 260px; flex: 1; padding: 32px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+        .header h1 { font-size: 28px; }
+        
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+        .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+        .stat-label { font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
+        .stat-value { font-size: 32px; font-weight: 700; }
+        .stat-change { font-size: 12px; margin-top: 4px; }
+        .stat-change.up { color: var(--success); }
+        .stat-change.down { color: var(--danger); }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+        .card h2 { font-size: 18px; margin-bottom: 16px; }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { font-size: 12px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; }
+        td { font-size: 14px; }
+        
+        .badge { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; display: inline-block; }
+        .badge-success { background: rgba(16,185,129,0.1); color: var(--success); }
+        .badge-warning { background: rgba(245,158,11,0.1); color: var(--warning); }
+        .badge-danger { background: rgba(239,68,68,0.1); color: var(--danger); }
+        .badge-info { background: rgba(99,102,241,0.1); color: var(--primary); }
+        
+        .btn { padding: 10px 20px; border-radius: 10px; border: none; cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.2s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        
+        .actions { display: flex; gap: 8px; }
+        
+        @media (max-width: 1024px) {
+            .sidebar { width: 80px; padding: 16px; }
+            .sidebar-link span, .sidebar-logo span { display: none; }
+            .main { margin-left: 80px; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Сайдбар -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">🎨</div>
+            <span>Презентатор</span>
+        </div>
+        <a href="#dashboard" class="sidebar-link active">📊 Дашборд</a>
+        <a href="#users" class="sidebar-link">👥 Пользователи</a>
+        <a href="#presentations" class="sidebar-link">📄 Презентации</a>
+        <a href="#payments" class="sidebar-link">💳 Платежи</a>
+        <a href="#security" class="sidebar-link">🔒 Безопасность</a>
+        <a href="#settings" class="sidebar-link">⚙️ Настройки</a>
+    </aside>
+
+    <!-- Основной контент -->
+    <main class="main">
+        <div class="header">
+            <h1>📊 Дашборд</h1>
+            <button class="btn btn-outline">📥 Экспорт</button>
+        </div>
+
+        <!-- Статистика -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-label">Всего пользователей</div>
+                <div class="stat-value">1,250</div>
+                <div class="stat-change up">↑ 12% за неделю</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Активных Premium</div>
+                <div class="stat-value">340</div>
+                <div class="stat-change up">↑ 8% за неделю</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Доход (месяц)</div>
+                <div class="stat-value">$1,697</div>
+                <div class="stat-change up">↑ 15% за месяц</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Презентаций создано</div>
+                <div class="stat-value">8,920</div>
+                <div class="stat-change up">↑ 22% за неделю</div>
+            </div>
+        </div>
+
+        <!-- Последние пользователи и платежи -->
+        <div class="grid-2">
+            <!-- Последние пользователи -->
+            <div class="card">
+                <h2>👥 Последние пользователи</h2>
+                <table>
+                    <thead>
+                        <tr><th>Пользователь</th><th>Email</th><th>Тариф</th><th>Дата</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Анна М.</td>
+                            <td>anna@email.com</td>
+                            <td><span class="badge badge-success">Premium</span></td>
+                            <td>Сегодня</td>
+                        </tr>
+                        <tr>
+                            <td>Дмитрий К.</td>
+                            <td>dima@email.com</td>
+                            <td><span class="badge badge-info">Бесплатный</span></td>
+                            <td>Сегодня</td>
+                        </tr>
+                        <tr>
+                            <td>Елена С.</td>
+                            <td>elena@email.com</td>
+                            <td><span class="badge badge-warning">Триал</span></td>
+                            <td>Вчера</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Последние платежи -->
+            <div class="card">
+                <h2>💳 Последние платежи</h2>
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Сумма</th><th>Метод</th><th>Статус</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#1204</td>
+                            <td>$49.99</td>
+                            <td>Stripe</td>
+                            <td><span class="badge badge-success">Успешно</span></td>
+                        </tr>
+                        <tr>
+                            <td>#1203</td>
+                            <td>$4.99</td>
+                            <td>PayPal</td>
+                            <td><span class="badge badge-success">Успешно</span></td>
+                        </tr>
+                        <tr>
+                            <td>#1202</td>
+                            <td>$29.99</td>
+                            <td>Stripe</td>
+                            <td><span class="badge badge-danger">Отклонён</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Управление -->
+        <div class="card">
+            <h2>🔒 Последние события безопасности</h2>
+            <table>
+                <thead>
+                    <tr><th>Событие</th><th>Пользователь</th><th>IP</th><th>Время</th><th>Действие</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Вход в систему</td>
+                        <td>admin</td>
+                        <td>192.168.1.1</td>
+                        <td>5 мин назад</td>
+                        <td><span class="badge badge-info">Инфо</span></td>
+                    </tr>
+                    <tr>
+                        <td>Неудачная попытка входа</td>
+                        <td>unknown</td>
+                        <td>10.0.0.55</td>
+                        <td>12 мин назад</td>
+                        <td><span class="badge badge-warning">Внимание</span></td>
+                    </tr>
+                    <tr>
+                        <td>Заблокирован IP</td>
+                        <td>—</td>
+                        <td>45.33.32.156</td>
+                        <td>1 час назад</td>
+                        <td><span class="badge badge-danger">Заблокирован</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>
